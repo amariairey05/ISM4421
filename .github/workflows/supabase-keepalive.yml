@@ -1,11 +1,12 @@
 # Free Supabase projects pause after about a week without activity, which
-# makes login fail with "Can't reach the login server". This pings the
-# database every three days so the project stays awake.
+# makes login fail with "Can't reach the login server". Supabase wants "a few
+# user requests to the database each day", so this writes a heartbeat row
+# every six hours to keep the project awake.
 name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: "17 14 */3 * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -14,7 +15,7 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Call the keepalive() database function
+      - name: Write a heartbeat with the keepalive() database function
         env:
           # Public by design; the same key ships in public/js/config.js.
           SUPABASE_URL: https://aiitajwhzjcjlckgazhq.supabase.co

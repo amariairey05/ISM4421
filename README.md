@@ -86,8 +86,9 @@ If Google isn't turned on yet, the button says so instead of leaving the site.
 ### "Can't reach the login server"
 
 Free Supabase projects pause after about a week with no activity, and login
-fails while paused. The **Keep Supabase awake** GitHub Action pings the database
-every three days to prevent this. If the project does pause, open the
+fails while paused. Supabase wants "a few user requests to the database each
+day", so the **Keep Supabase awake** GitHub Action writes a heartbeat row every
+six hours. Only a paid plan fully guarantees no pausing. If the project does pause, open the
 [Supabase dashboard](https://supabase.com/dashboard/project/aiitajwhzjcjlckgazhq)
 and click **Restore project**.
 
